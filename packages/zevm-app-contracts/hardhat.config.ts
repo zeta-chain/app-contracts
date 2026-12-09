@@ -52,6 +52,9 @@ const config: HardhatUserConfig = {
   },
   networks: {
     ...getHardhatConfigNetworks(),
+    hardhat: {
+      chainId: 1337,
+    },
     zeta_mainnet: {
       accounts: PRIVATE_KEYS,
       chainId: 7000,
