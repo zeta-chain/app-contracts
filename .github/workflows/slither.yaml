@@ -29,10 +29,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26
 
       - name: Install Node.js
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@7c12f8017d5436eb855f1ed4399f037a36fbd9e8
         with:
           node-version: "18"
 
@@ -44,7 +44,7 @@ jobs:
         run: yarn compile
 
       - name: Run Slither on ${{ matrix.project}}
-        uses: crytic/slither-action@main
+        uses: crytic/slither-action@b52cc1cbfee9ca3e8722dd5224299d16c9a6b80f
         continue-on-error: true
         with:
           ignore-compile: true
@@ -54,6 +54,6 @@ jobs:
           fail-on: none
 
       - name: Upload zevm-app-contracts SARIF file
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063
         with:
           sarif_file: ${{ matrix.file}}
